@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Obrigado! - Projeto Enviado{% endblock %}
+
+{% block content %}
+    <div class="text-center mt-5">
+        <h2>Obrigado por enviar seu projeto!</h2>
+        <p class="text-muted">Aguarde a aprovação. Você será notificado.</p>
+    </div>
+
+    <div class="modal fade" id="approvalModal" tabindex="-1" aria-labelledby="approvalModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="approvalModalLabel">
+                        <i class="fas fa-check-circle text-success me-2"></i> Projeto em Análise
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body">
+                    <p>
+                        Seu projeto está **mediante a aprovação**. Detalhes como **cor e necessidades específicas** serão avaliados e podem ser modificados para melhor impressão e economia de recursos (impressão multicor).
+                    </p>
+                    <p class="mb-0">
+                        Você será **notificado via WhatsApp ou email** sobre o status final.
+                    </p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Entendi</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
+
+{% block extra_js %}
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Cria uma nova instância do Modal do Bootstrap
+            var myModal = new bootstrap.Modal(document.getElementById('approvalModal'));
+            
+            // Exibe o Modal
+            myModal.show();
+        });
+    </script>
+{% endblock %}

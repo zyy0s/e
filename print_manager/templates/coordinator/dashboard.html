@@ -1,0 +1,80 @@
+<div class="container mt-4">
+    <h1 class="mb-4">Dashboard de Projetos</h1>
+
+    <div class="row mb-4 align-items-end">
+        <div class="col-md-6">
+            <label for="searchQuery" class="form-label">Buscar Projeto (Nome/Email)</label>
+            <div class="input-group">
+                <input type="text" class="form-control" id="searchQuery" placeholder="Digite nome ou email do aluno...">
+                <button class="btn btn-outline-secondary" type="button"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <label for="filterStatus" class="form-label">Filtrar por Status</label>
+            <select class="form-select" id="filterStatus">
+                <option selected value="">Todos os Status</option>
+                <option value="Pendente">Pendente</option>
+                <option value="Aprovado">Aprovado</option>
+                <option value="Reprovado">Reprovado</option>
+                <option value="Em Impressão">Em Impressão</option>
+                <option value="Finalizado">Finalizado</option>
+            </select>
+        </div>
+        
+        <div class="col-md-3 d-grid gap-2">
+            <button class="btn btn-primary" type="button">
+                <i class="fas fa-filter me-1"></i> Aplicar Filtros
+            </button>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-light">
+            <h5 class="mb-0">Projetos Recebidos</h5>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover table-striped mb-0">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>Turma</th>
+                            <th>Arquivo</th>
+                            <th>Tipo</th>
+                            <th>Status</th>
+                            <th>Criado em</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>101</td>
+                            <td>João da Silva</td>
+                            <td>3° Sistemas</td>
+                            <td><a href="#" class="text-decoration-none" title="Baixar arquivo"><i class="fas fa-download me-1"></i> projeto_joao.stl</a></td>
+                            <td>.stl</td>
+                            <td><span class="badge bg-warning text-dark">Pendente</span></td>
+                            <td>2025-05-10</td>
+                            <td>
+                                <button class="btn btn-sm btn-info" title="Visualizar Detalhe"><i class="fas fa-eye"></i></button>
+                                <button class="btn btn-sm btn-secondary" data-bs-toggle="modal" data-bs-target="#approvalModal" title="Aprovar/Reprovar"><i class="fas fa-check-double"></i></button>
+                                <button class="btn btn-sm btn-outline-primary" title="Marcar Em Impressão"><i class="fas fa-print"></i></button>
+                                <button class="btn btn-sm btn-outline-success" title="Finalizar Projeto"><i class="fas fa-flag-checkered"></i></button>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td>102</td>
+                            <td>Maria Oliveira</td>
+                            <td>2° Eletrônica</td>
+                            <td><a href="#" class="text-decoration-none" title="Baixar arquivo"><i class="fas fa-download me-1"></i> modelo_maria.obj</a></td>
+                            <td>.obj</td>
+                            <td><span class="badge bg-success">Aprovado</span></td>
+                            <td>2025-05-09</td>
+                            <td>
+                                <button class="btn btn-sm btn-info" title="Visualizar Detalhe"><i class="fas fa-eye"></i></button>
+                                <button class="btn btn-sm btn-secondary" disabled title="Já Aprovado"><i class="fas fa-check-double"></i></button>
+                                <button class="btn btn-sm btn-primary" title="Marcar Em Impressão"><i class="fas fa-print"></i></button>
+                                <button class="btn btn-sm btn-outline-success" title="Finalizar Projeto"><i class="fas fa-flag-checkered"></i></button>
